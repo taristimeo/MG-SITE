@@ -14,7 +14,10 @@ export function ProjectVideo({
   videoId: string;
   posterSrc: string;
   title: string;
-  // true : la lecture au clic démarre avec le son (le clic autorise l'audio).
+  // true : lecture avec le son en UN clic. Les navigateurs refusent le son
+  // dans un lecteur YouTube qu'on n'a pas cliqué lui-même : on charge donc
+  // directement le vrai lecteur (sans autoplay) quand il approche de l'écran,
+  // et le clic du visiteur se fait sur son bouton lecture.
   sound?: boolean;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -28,6 +31,7 @@ export function ProjectVideo({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReduced(true);
       node.classList.add("is-in");
+      if (sound) setPlaying(true);
       return;
     }
 
@@ -44,13 +48,28 @@ export function ProjectVideo({
       { threshold: 0.2 },
     );
     observer.observe(node);
+    // Mode son : le vrai lecteur se charge un peu avant d'entrer à l'écran.
+    let near: IntersectionObserver | null = null;
+    if (sound) {
+      near = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setPlaying(true);
+            near?.disconnect();
+          }
+        },
+        { rootMargin: "600px 0px" },
+      );
+      near.observe(node);
+    }
     // La lecture YouTube ne démarre qu'AU CLIC : pas d'iframe (~1 Mo de JS
     // tiers) chargée d'office — meilleur pour la batterie, la data et l'INP.
     return () => {
       observer.disconnect();
+      near?.disconnect();
       clearTimeout(fallback);
     };
-  }, []);
+  }, [sound]);
 
   return (
     <div className="px-5 sm:px-8 lg:px-10">
@@ -61,7 +80,11 @@ export function ProjectVideo({
         {playing ? (
           <iframe
             className="absolute inset-0 h-full w-full border-0"
-            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${sound ? 0 : 1}&controls=1&rel=0&modestbranding=1&playsinline=1`}
+            src={
+              sound
+                ? `https://www.youtube.com/embed/${videoId}?controls=1&rel=0&modestbranding=1&playsinline=1`
+                : `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1`
+            }
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
