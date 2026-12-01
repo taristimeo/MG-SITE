@@ -242,6 +242,7 @@ export const projects: Project[] = [
       },
     ],
     stills: 3,
+    preview: true,
     summary:
       "Réaliser l'aftermovie de l'édition 2026 des Déferlantes, produit par IMPCT. L'objectif était de condenser plusieurs jours de festival en un film court qui en garde l'énergie, de la chaleur de l'après-midi aux dernières lumières de la nuit.",
     approach:
