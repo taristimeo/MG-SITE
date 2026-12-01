@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description:
       "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte votre événement et monte en puissance jusqu'au final.",
     url: `${site.url}/video-evenement-47oiiy`,
-    images: [{ url: "/evenementiel/teaser.jpg", alt: "Les Déferlantes — teaser réalisé par Mauvais Grain" }],
+    images: [{ url: "/evenementiel/apercu-lien.jpg", width: 1200, height: 630, alt: "Les Déferlantes 2026 — film réalisé par Mauvais Grain" }],
     type: "website",
   },
 };
