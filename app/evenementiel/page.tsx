@@ -14,13 +14,13 @@ import { site } from "@/lib/site";
 // par lien, aux organisateurs qu'on démarche.
 export const metadata: Metadata = {
   title: "Événementiel — Teaser ou aftermovie",
-  description: `${site.name}, studio de production vidéo à ${site.city} : un teaser dynamique ou un aftermovie plus visuel, le film qui ressemble à votre événement.`,
+  description: `${site.name}, studio de production vidéo à ${site.city} : un teaser percutant ou un aftermovie qui raconte, le film qui ressemble à votre événement.`,
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/evenementiel" },
   openGraph: {
     title: "Teaser ou aftermovie ? — Mauvais Grain",
     description:
-      "Deux façons de filmer votre événement : un teaser court et nerveux, ou un aftermovie plus long et plus visuel.",
+      "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte l'édition et monte en puissance jusqu'au final.",
     url: `${site.url}/evenementiel`,
     images: [{ url: "/evenementiel/teaser.jpg", alt: "Les Déferlantes — teaser réalisé par Mauvais Grain" }],
     type: "website",
@@ -34,16 +34,16 @@ const films = [
   {
     id: "teaser",
     index: "01",
-    moment: "Le plus dynamique",
+    moment: "L'impact",
     title: "Le teaser",
     videoId: TEASER_ID,
     poster: "/evenementiel/teaser.jpg",
     videoTitle: "Les Déferlantes — Teaser",
     legend: "Les Déferlantes · Teaser",
-    role: "Court, nerveux, monté au rythme de la musique. Le teaser frappe vite, se partage facilement et donne envie en quelques secondes.",
+    role: "Court et graphique. Le teaser concentre l'énergie dès la première seconde : montage serré sur la musique, textes à l'image, couleur et noir et blanc mêlés. Il frappe vite et se partage facilement.",
     gains: [
       "Capte l'attention là où tout défile vite : réseaux, stories, écrans.",
-      "Donne à votre événement une énergie immédiate, pensée pour être partagée.",
+      "Donne à votre événement une identité visuelle forte, reconnaissable en un coup d'œil.",
       "Parfait pour annoncer une date, relancer une billetterie ou faire monter l'attente.",
     ],
     link: null as null | { href: string; label: string },
@@ -51,28 +51,29 @@ const films = [
   {
     id: "aftermovie",
     index: "02",
-    moment: "Le plus visuel",
+    moment: "Le récit",
     title: "L'aftermovie",
     videoId: AFTERMOVIE_ID,
     poster: "/projects/deferlantes-2026/1.jpg",
     videoTitle: "Les Déferlantes 2026 — Aftermovie",
     legend: "Les Déferlantes 2026 · Aftermovie · Production IMPCT",
-    role: "Plus long, plus posé. L'aftermovie prend le temps des visages, de la lumière et des moments forts, et raconte vraiment votre événement.",
+    role: "Plus long, construit comme une histoire. L'aftermovie pose l'ambiance, s'attarde sur les visages et la lumière, puis monte en puissance jusqu'au final, comme l'événement lui-même.",
     gains: [
       "Fait revivre l'ambiance à ceux qui y étaient, et la fait sentir à ceux qui l'ont manquée.",
-      "Laisse de la place à la belle image : décors, scénographie, public, paysages.",
-      "Un film qu'on regarde en entier, idéal pour votre site, YouTube ou vos partenaires.",
+      "Raconte toute l'édition : l'arrivée, l'ambiance qui s'installe, puis l'énergie qui monte jusqu'à la fin.",
+      "Un film qu'on regarde jusqu'au bout, idéal pour votre site, YouTube ou vos partenaires.",
     ],
     link: { href: "/realisations/deferlantes-2026", label: "Voir la fiche du film" },
   },
 ];
 
 const compare = [
-  { label: "Le rythme", teaser: "Rapide, coupé sur la musique", aftermovie: "Posé, il laisse respirer les images" },
+  { label: "La construction", teaser: "Intense dès la première seconde", aftermovie: "Une montée en puissance, de l'ambiance au final" },
   { label: "La durée", teaser: "Court", aftermovie: "Plus long" },
+  { label: "Le style", teaser: "Graphique : textes, effets, montage serré", aftermovie: "Immersif : les visages, la lumière, l'émotion" },
   { label: "L'effet", teaser: "Donner envie, tout de suite", aftermovie: "Faire revivre, raconter" },
   { label: "Où il vit", teaser: "Réseaux, stories, publicités", aftermovie: "Site, YouTube, partenaires" },
-  { label: "Prenez-le si", teaser: "Vous voulez de l'énergie et de l'impact", aftermovie: "Vous voulez de l'émotion et de la belle image" },
+  { label: "Prenez-le si", teaser: "Vous voulez un impact immédiat", aftermovie: "Vous voulez raconter votre événement" },
 ];
 
 const gains = [
@@ -137,9 +138,9 @@ export default function EvenementielPage() {
           </h1>
           <Reveal delay={300}>
             <p className="font-sans mt-7 max-w-[52ch] text-[17px] leading-relaxed text-[var(--color-bone-dim)] sm:mt-9 sm:text-[19px]">
-              Deux façons de filmer votre événement. Plus court et plus nerveux,
-              ou plus long et plus visuel : vous choisissez le film qui vous
-              ressemble.
+              Deux façons de filmer votre événement. Un format court qui frappe
+              fort, ou un film qui raconte l&apos;édition et monte en puissance
+              jusqu&apos;au final : vous choisissez celui qui vous ressemble.
             </p>
           </Reveal>
           <Reveal delay={420}>
