@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Une vidéo de votre événement, deux façons de la filmer — Mauvais Grain",
     description:
-      "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte l'édition et monte en puissance jusqu'au final.",
+      "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte votre événement et monte en puissance jusqu'au final.",
     url: `${site.url}/video-evenement-47oiiy`,
     images: [{ url: "/evenementiel/teaser.jpg", alt: "Les Déferlantes — teaser réalisé par Mauvais Grain" }],
     type: "website",
@@ -60,7 +60,6 @@ const films = [
     role: "Plus long, construit comme une histoire. L'aftermovie pose l'ambiance, s'attarde sur les visages et la lumière, puis monte en puissance jusqu'au final, comme l'événement lui-même.",
     gains: [
       "Fait revivre l'ambiance à ceux qui y étaient, et la fait sentir à ceux qui l'ont manquée.",
-      "Raconte toute l'édition : l'arrivée, l'ambiance qui s'installe, puis l'énergie qui monte jusqu'à la fin.",
       "Un film qu'on regarde jusqu'au bout, idéal pour votre site, YouTube ou vos partenaires.",
     ],
     link: { href: "/realisations/deferlantes-2026", label: "Voir la fiche du film" },
@@ -91,26 +90,7 @@ const gains = [
   },
   {
     title: "Image",
-    text: "Votre événement a une identité. Le film la fixe, et la rend reconnaissable édition après édition.",
-  },
-];
-
-const steps = [
-  {
-    title: "Échange",
-    text: "On choisit ensemble le bon format, puis on cale l'ambiance, les temps forts et les contraintes d'accès. Vous savez ce qu'on filme avant qu'on arrive.",
-  },
-  {
-    title: "Tournage",
-    text: "Sur place, de l'installation au dernier morceau, à hauteur de public. Un seul réalisateur, un seul interlocuteur.",
-  },
-  {
-    title: "Montage",
-    text: "Un récit calé sur la musique et sur l'énergie de l'édition. Une version de travail que vous validez avant la version finale.",
-  },
-  {
-    title: "Livraison",
-    text: "Des fichiers prêts à diffuser, aux formats dont vous avez besoin, y compris en vertical pour les réseaux.",
+    text: "Votre événement a une identité. Le film la fixe, et la rend reconnaissable d'une année sur l'autre.",
   },
 ];
 
@@ -139,7 +119,7 @@ export default function EvenementielPage() {
           <Reveal delay={300}>
             <p className="font-sans mt-7 max-w-[52ch] text-[17px] leading-relaxed text-[var(--color-bone-dim)] sm:mt-9 sm:text-[19px]">
               Un teaser court qui frappe fort, ou un aftermovie qui raconte
-              l&apos;édition et monte en puissance jusqu&apos;au final. Vous
+              votre événement et monte en puissance jusqu&apos;au final. Vous
               choisissez celui qui vous ressemble.
             </p>
           </Reveal>
@@ -161,8 +141,7 @@ export default function EvenementielPage() {
       <section className="px-5 sm:px-8 lg:px-10">
         <Reveal>
           <p className="font-cond mx-auto max-w-[1400px] border-y border-[var(--color-line-soft)] py-5 text-[11px] leading-relaxed tracking-[0.22em] text-[var(--color-bone-faint)]">
-            Festivals · Soirées · Concerts · Salons · Lancements · Séminaires ·
-            Événements sportifs et d&apos;entreprise
+            Festivals · Soirées · Concerts
           </p>
         </Reveal>
       </section>
@@ -183,7 +162,7 @@ export default function EvenementielPage() {
             </div>
           </div>
 
-          <ProjectVideo videoId={f.videoId} posterSrc={f.poster} title={f.videoTitle} />
+          <ProjectVideo videoId={f.videoId} posterSrc={f.poster} title={f.videoTitle} sound />
 
           <div className="px-5 sm:px-8 lg:px-10">
             <div className="mx-auto mt-5 flex max-w-[1600px] flex-wrap items-baseline justify-between gap-3">
@@ -296,34 +275,11 @@ export default function EvenementielPage() {
         </div>
       </section>
 
-      {/* Comment ça se passe. */}
-      <section className="px-5 pt-24 sm:px-8 sm:pt-40 lg:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <Reveal as="p" className="font-cond text-xs tracking-[0.25em] text-[var(--color-terra)]">
-            Comment ça se passe
-          </Reveal>
-          <h2 className="font-wide mt-5 text-[clamp(2.2rem,5vw,4rem)] leading-[1] text-[var(--color-cream)]">
-            <MaskTitle>Simple pour vous, du brief au fichier.</MaskTitle>
-          </h2>
-          <ol className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 100} className="border-t border-[var(--color-line)] pt-6">
-                <p className="font-cond text-[11px] tracking-[0.2em] text-[var(--color-bone-faint)]">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <p className="font-wide mt-3 text-[clamp(1.5rem,2.2vw,1.9rem)] leading-tight text-[var(--color-bone)]">{s.title}</p>
-                <p className="font-sans mt-3 text-[15px] leading-relaxed text-[var(--color-bone-dim)]">{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Appel à l'action. */}
       <section className="px-5 pt-24 text-center sm:px-8 sm:pt-40 lg:px-10">
         <Reveal>
           <p className="font-cond text-xs tracking-[0.25em] text-[var(--color-bone-faint)]">
-            Votre prochaine édition
+            Votre prochain événement
           </p>
         </Reveal>
         <h2 className="font-wide mx-auto mt-4 max-w-[14ch] text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] text-[var(--color-cream)]">
