@@ -16,9 +16,9 @@ import { clients, manifesto, projects, site, type Project } from "@/lib/site";
 // Sélection explicite par slug — l'ordre de `projects` peut changer sans
 // dérégler la vitrine.
 const HOME_FILM_SLUGS = [
+  "deferlantes-2026", // Événementiel — teaser + aftermovie, mis en avant
   "the-sound-of-discovery", // Tourisme — le plus récent, le plus ample
   "silhouette", // Clip — le parti pris le plus radical (plans fixes)
-  "graduation", // Événementiel — le film de commande (COB), l'émotion
 ] as const;
 
 const homeFilms: Project[] = HOME_FILM_SLUGS.map((slug) =>
