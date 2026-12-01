@@ -13,12 +13,12 @@ import { site } from "@/lib/site";
 // n'apparaît pas dans le sitemap et n'est pas indexée : on l'envoie à la main,
 // par lien, aux organisateurs qu'on démarche.
 export const metadata: Metadata = {
-  title: "Événementiel — Teaser ou aftermovie",
+  title: "Une vidéo de votre événement, deux façons de la filmer",
   description: `${site.name}, studio de production vidéo à ${site.city} : un teaser percutant ou un aftermovie qui raconte, le film qui ressemble à votre événement.`,
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/evenementiel" },
   openGraph: {
-    title: "Teaser ou aftermovie ? — Mauvais Grain",
+    title: "Une vidéo de votre événement, deux façons de la filmer — Mauvais Grain",
     description:
       "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte l'édition et monte en puissance jusqu'au final.",
     url: `${site.url}/evenementiel`,
@@ -133,14 +133,14 @@ export default function EvenementielPage() {
           <Reveal as="p" className="font-cond text-sm tracking-[0.3em] text-[var(--color-terra)]">
             Événementiel
           </Reveal>
-          <h1 className="font-wide mt-5 max-w-[13ch] text-[clamp(2.9rem,10.5vw,8.5rem)] leading-[0.95] text-[var(--color-cream)]">
-            <MaskTitle>Teaser ou aftermovie ?</MaskTitle>
+          <h1 className="font-wide mt-5 max-w-[17ch] text-[clamp(2.6rem,7.6vw,7rem)] leading-[0.95] text-[var(--color-cream)]">
+            <MaskTitle>Une vidéo de votre événement, deux façons de la filmer.</MaskTitle>
           </h1>
           <Reveal delay={300}>
             <p className="font-sans mt-7 max-w-[52ch] text-[17px] leading-relaxed text-[var(--color-bone-dim)] sm:mt-9 sm:text-[19px]">
-              Deux façons de filmer votre événement. Un format court qui frappe
-              fort, ou un film qui raconte l&apos;édition et monte en puissance
-              jusqu&apos;au final : vous choisissez celui qui vous ressemble.
+              Un teaser court qui frappe fort, ou un aftermovie qui raconte
+              l&apos;édition et monte en puissance jusqu&apos;au final. Vous
+              choisissez celui qui vous ressemble.
             </p>
           </Reveal>
           <Reveal delay={420}>
