@@ -7,20 +7,20 @@ import { Reveal } from "@/components/Reveal";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import { ContactBand } from "@/components/ContactBand";
 import { DevisModal } from "@/components/DevisModal";
-import { projects, projectThumb, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 // Page de prospection événementielle. Elle n'est liée nulle part sur le site,
 // n'apparaît pas dans le sitemap et n'est pas indexée : on l'envoie à la main,
 // par lien, aux organisateurs qu'on démarche.
 export const metadata: Metadata = {
-  title: "Événementiel — Teaser & aftermovie",
-  description: `${site.name}, studio de production vidéo à ${site.city} : le teaser qui remplit votre événement, l'aftermovie qui le fait durer.`,
+  title: "Événementiel — Teaser ou aftermovie",
+  description: `${site.name}, studio de production vidéo à ${site.city} : un teaser dynamique ou un aftermovie plus visuel, le film qui ressemble à votre événement.`,
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/evenementiel" },
   openGraph: {
-    title: "Votre événement mérite deux films — Mauvais Grain",
+    title: "Teaser ou aftermovie ? — Mauvais Grain",
     description:
-      "Le teaser remplit votre événement avant qu'il commence. L'aftermovie le fait durer, et vend déjà la prochaine édition.",
+      "Deux façons de filmer votre événement : un teaser court et nerveux, ou un aftermovie plus long et plus visuel.",
     url: `${site.url}/evenementiel`,
     images: [{ url: "/evenementiel/teaser.jpg", alt: "Les Déferlantes — teaser réalisé par Mauvais Grain" }],
     type: "website",
@@ -34,61 +34,51 @@ const films = [
   {
     id: "teaser",
     index: "01",
-    moment: "Avant l'événement",
+    moment: "Le plus dynamique",
     title: "Le teaser",
     videoId: TEASER_ID,
     poster: "/evenementiel/teaser.jpg",
     videoTitle: "Les Déferlantes — Teaser",
     legend: "Les Déferlantes · Teaser",
-    role: "Un format court, nerveux, pensé pour circuler. Le teaser installe l'ambiance, annonce la date et donne une raison de prendre son billet maintenant plutôt que demain.",
+    role: "Court, nerveux, monté au rythme de la musique. Le teaser frappe vite, se partage facilement et donne envie en quelques secondes.",
     gains: [
-      "Lance la billetterie et relance les ventes à chaque temps fort de la communication.",
-      "Donne à vos réseaux un contenu fort au moment exact où il compte.",
-      "Présente l'événement aux partenaires et aux artistes avant même qu'il ait lieu.",
+      "Capte l'attention là où tout défile vite : réseaux, stories, écrans.",
+      "Donne à votre événement une énergie immédiate, pensée pour être partagée.",
+      "Parfait pour annoncer une date, relancer une billetterie ou faire monter l'attente.",
     ],
     link: null as null | { href: string; label: string },
   },
   {
     id: "aftermovie",
     index: "02",
-    moment: "Après l'événement",
+    moment: "Le plus visuel",
     title: "L'aftermovie",
     videoId: AFTERMOVIE_ID,
     poster: "/projects/deferlantes-2026/1.jpg",
     videoTitle: "Les Déferlantes 2026 — Aftermovie",
     legend: "Les Déferlantes 2026 · Aftermovie · Production IMPCT",
-    role: "Quelques minutes pour faire revivre toute une édition. Les visages, la musique, la lumière : ceux qui y étaient le partagent, ceux qui l'ont manqué se promettent de venir.",
+    role: "Plus long, plus posé. L'aftermovie prend le temps des visages, de la lumière et des moments forts, et raconte vraiment votre événement.",
     gains: [
-      "Remercie votre public et prolonge l'événement sur les réseaux, bien après la dernière note.",
-      "Montre à vos partenaires et sponsors ce que leur présence a vraiment donné.",
-      "Devient l'argument le plus convaincant pour vendre l'édition suivante.",
+      "Fait revivre l'ambiance à ceux qui y étaient, et la fait sentir à ceux qui l'ont manquée.",
+      "Laisse de la place à la belle image : décors, scénographie, public, paysages.",
+      "Un film qu'on regarde en entier, idéal pour votre site, YouTube ou vos partenaires.",
     ],
     link: { href: "/realisations/deferlantes-2026", label: "Voir la fiche du film" },
   },
 ];
 
-const cycle = [
-  {
-    moment: "Avant",
-    title: "On donne envie",
-    text: "Le teaser crée l'attente, lance les ventes et donne le ton de l'édition.",
-  },
-  {
-    moment: "Pendant",
-    title: "On filme sans gêner",
-    text: "Sur place, au cœur du public, discret pour l'organisation comme pour les artistes.",
-  },
-  {
-    moment: "Après",
-    title: "On fait durer",
-    text: "L'aftermovie remercie, fait revivre et prépare déjà l'année d'après.",
-  },
+const compare = [
+  { label: "Le rythme", teaser: "Rapide, coupé sur la musique", aftermovie: "Posé, il laisse respirer les images" },
+  { label: "La durée", teaser: "Court", aftermovie: "Plus long" },
+  { label: "L'effet", teaser: "Donner envie, tout de suite", aftermovie: "Faire revivre, raconter" },
+  { label: "Où il vit", teaser: "Réseaux, stories, publicités", aftermovie: "Site, YouTube, partenaires" },
+  { label: "Prenez-le si", teaser: "Vous voulez de l'énergie et de l'impact", aftermovie: "Vous voulez de l'émotion et de la belle image" },
 ];
 
 const gains = [
   {
     title: "Billetterie",
-    text: "Un teaser qui circule, ce sont des billets vendus plus tôt, et un public qui arrive déjà conquis.",
+    text: "Des images qui donnent envie, ce sont des billets vendus plus tôt et un public qui arrive déjà conquis.",
   },
   {
     title: "Partenaires",
@@ -96,7 +86,7 @@ const gains = [
   },
   {
     title: "Réseaux",
-    text: "Teaser, aftermovie, extraits courts : de quoi alimenter vos comptes avant, pendant et toute l'année qui suit.",
+    text: "Le film et ses extraits courts : de quoi alimenter vos comptes bien après l'événement.",
   },
   {
     title: "Image",
@@ -107,7 +97,7 @@ const gains = [
 const steps = [
   {
     title: "Échange",
-    text: "On cale l'intention, l'ambiance, les temps forts, les contraintes d'accès et les délais. Vous savez ce qu'on filme avant qu'on arrive.",
+    text: "On choisit ensemble le bon format, puis on cale l'ambiance, les temps forts et les contraintes d'accès. Vous savez ce qu'on filme avant qu'on arrive.",
   },
   {
     title: "Tournage",
@@ -124,10 +114,6 @@ const steps = [
 ];
 
 export default function EvenementielPage() {
-  const references = ["deferlantes-2026", "la-medocaine", "graduation"]
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
   return (
     <article className="pb-16 sm:pb-24">
       {/* Ouverture : l'image en fond, très assombrie, la promesse par-dessus. */}
@@ -147,13 +133,13 @@ export default function EvenementielPage() {
             Événementiel
           </Reveal>
           <h1 className="font-wide mt-5 max-w-[13ch] text-[clamp(2.9rem,10.5vw,8.5rem)] leading-[0.95] text-[var(--color-cream)]">
-            <MaskTitle>Votre événement mérite deux films.</MaskTitle>
+            <MaskTitle>Teaser ou aftermovie ?</MaskTitle>
           </h1>
           <Reveal delay={300}>
             <p className="font-sans mt-7 max-w-[52ch] text-[17px] leading-relaxed text-[var(--color-bone-dim)] sm:mt-9 sm:text-[19px]">
-              Le teaser remplit votre événement avant qu&apos;il commence.
-              L&apos;aftermovie le fait durer bien après la dernière note, et
-              vend déjà la prochaine édition.
+              Deux façons de filmer votre événement. Plus court et plus nerveux,
+              ou plus long et plus visuel : vous choisissez le film qui vous
+              ressemble.
             </p>
           </Reveal>
           <Reveal delay={420}>
@@ -163,7 +149,7 @@ export default function EvenementielPage() {
                 href="#teaser"
                 className="font-cond text-[11px] tracking-[0.22em] text-[var(--color-bone-dim)] transition-colors duration-300 hover:text-[var(--color-terra)]"
               >
-                Voir les deux films ↓
+                Comparer les deux styles ↓
               </a>
             </div>
           </Reveal>
@@ -180,7 +166,7 @@ export default function EvenementielPage() {
         </Reveal>
       </section>
 
-      {/* Les deux films. */}
+      {/* Les deux styles, chacun avec son exemple. */}
       {films.map((f) => (
         <section key={f.id} id={f.id} className="scroll-mt-24 pt-20 sm:pt-32 lg:pt-40">
           <div className="px-5 sm:px-8 lg:px-10">
@@ -238,32 +224,47 @@ export default function EvenementielPage() {
         </section>
       ))}
 
-      {/* Pourquoi les deux. */}
+      {/* Lequel choisir. */}
       <section className="px-5 pt-24 sm:px-8 sm:pt-40 lg:px-10">
         <div className="mx-auto max-w-[1400px]">
           <Reveal as="p" className="font-cond text-xs tracking-[0.25em] text-[var(--color-terra)]">
-            Pourquoi les deux
+            Lequel choisir
           </Reveal>
-          <h2 className="font-wide mt-5 max-w-[18ch] text-[clamp(2.2rem,6vw,5rem)] leading-[1] text-[var(--color-cream)]">
-            <MaskTitle>Les images de cette édition font le teaser de la suivante.</MaskTitle>
+          <h2 className="font-wide mt-5 max-w-[16ch] text-[clamp(2.2rem,6vw,5rem)] leading-[1] text-[var(--color-cream)]">
+            <MaskTitle>Deux styles, le même soin.</MaskTitle>
           </h2>
-          <Reveal delay={200}>
-            <p className="font-sans mt-8 max-w-[58ch] text-[17px] leading-relaxed text-[var(--color-bone-dim)] sm:text-[18px]">
-              Confier les deux films au même réalisateur, c&apos;est une seule ligne
-              visuelle d&apos;un bout à l&apos;autre de votre communication, un seul
-              interlocuteur, et des images tournées une fois qui servent deux fois.
-            </p>
-          </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-10 sm:mt-20 md:grid-cols-3 md:gap-8">
-            {cycle.map((c, i) => (
-              <Reveal key={c.moment} delay={i * 110} className="border-t border-[var(--color-terra)] pt-6">
-                <p className="font-cond text-[11px] tracking-[0.25em] text-[var(--color-terra)]">{c.moment}</p>
-                <p className="font-wide mt-4 text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-[var(--color-bone)]">{c.title}</p>
-                <p className="font-sans mt-3 text-[15px] leading-relaxed text-[var(--color-bone-dim)]">{c.text}</p>
-              </Reveal>
-            ))}
+          <div className="mt-12 sm:mt-16">
+            <div className="grid grid-cols-2 gap-x-6 border-b border-[var(--color-line)] pb-4 md:grid-cols-[14rem_1fr_1fr] md:gap-x-10">
+              <span className="hidden md:block" />
+              <a href="#teaser" className="font-wide text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight text-[var(--color-bone)] transition-colors duration-500 hover:text-[var(--color-terra)]">
+                Le teaser
+              </a>
+              <a href="#aftermovie" className="font-wide text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight text-[var(--color-bone)] transition-colors duration-500 hover:text-[var(--color-terra)]">
+                L&apos;aftermovie
+              </a>
+            </div>
+            <dl>
+              {compare.map((row, i) => (
+                <Reveal key={row.label} delay={i * 70} className="grid grid-cols-2 gap-x-6 gap-y-2 border-b border-[var(--color-line-soft)] py-5 md:grid-cols-[14rem_1fr_1fr] md:gap-x-10 md:py-6">
+                  <dt className="font-cond col-span-2 text-[11px] tracking-[0.2em] text-[var(--color-terra)] md:col-span-1 md:pt-1">
+                    {row.label}
+                  </dt>
+                  <dd className="font-sans m-0 text-[15px] leading-relaxed text-[var(--color-bone-dim)] sm:text-[17px]">{row.teaser}</dd>
+                  <dd className="font-sans m-0 text-[15px] leading-relaxed text-[var(--color-bone-dim)] sm:text-[17px]">{row.aftermovie}</dd>
+                </Reveal>
+              ))}
+            </dl>
           </div>
+
+          <Reveal delay={200}>
+            <div className="mt-12 flex flex-col items-start gap-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-wide max-w-[30ch] text-[clamp(1.4rem,2.4vw,2rem)] leading-tight text-[var(--color-bone)]">
+                Vous hésitez ? Décrivez-nous votre événement, on vous conseille le format le plus juste.
+              </p>
+              <DevisModal label="Demander conseil" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -314,34 +315,6 @@ export default function EvenementielPage() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Références événementielles. */}
-      <section className="px-5 pt-24 sm:px-8 sm:pt-40 lg:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <Reveal as="p" className="font-cond text-xs tracking-[0.25em] text-[var(--color-terra)]">
-            Ils nous ont confié leur événement
-          </Reveal>
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 md:grid-cols-3 md:gap-6">
-            {references.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 100}>
-                <Link href={`/realisations/${p.slug}`} className="group block">
-                  <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--color-ink-2)]">
-                    <div className="h-full w-full transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
-                      <Still src={projectThumb(p)} alt={`${p.title} — film événementiel réalisé par Mauvais Grain`} />
-                    </div>
-                  </div>
-                  <p className="font-wide mt-4 text-[clamp(1.4rem,2vw,1.8rem)] leading-tight text-[var(--color-bone)] transition-colors duration-500 group-hover:text-[var(--color-terra)]">
-                    {p.title}
-                  </p>
-                  <p className="font-cond mt-1.5 text-[11px] tracking-[0.2em] text-[var(--color-bone-faint)]">
-                    {p.client} · {p.year}
-                  </p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
