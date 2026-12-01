@@ -195,6 +195,11 @@ export type Project = {
   preview?: boolean;
   // Générique du film. Par défaut : studio solo (Timéo Taris).
   credits?: { role: string; name: string }[];
+  // Plusieurs films pour un même projet (ex. teaser + aftermovie) : la fiche
+  // affiche des onglets au-dessus du lecteur, le premier est ouvert par
+  // défaut, chacun avec une phrase courte. La carte de la liste n'en montre
+  // qu'un.
+  videos?: { label: string; url: string; poster: string; text?: string }[];
 };
 
 // Réalisations — du plus récent au plus ancien.
@@ -206,6 +211,20 @@ export const projects: Project[] = [
     category: "Événementiel",
     year: "2026",
     video: "https://www.youtube.com/watch?v=spWfntmTgvg",
+    videos: [
+      {
+        label: "Teaser",
+        url: "https://www.youtube.com/watch?v=Co7imw8k6Tk",
+        poster: "/projects/deferlantes-2026/teaser.jpg",
+        text: "Une vidéo courte et dynamique, pensée pour faire ressentir l'énergie du festival en quelques secondes.",
+      },
+      {
+        label: "Aftermovie",
+        url: "https://www.youtube.com/watch?v=spWfntmTgvg",
+        poster: "/projects/deferlantes-2026/1.jpg",
+        text: "Un film plus long, qui prend le temps de faire ressentir l'ambiance et de revivre le festival.",
+      },
+    ],
     stills: 3,
     summary:
       "Réaliser l'aftermovie de l'édition 2026 des Déferlantes, produit par IMPCT. L'objectif était de condenser plusieurs jours de festival en un film court qui en garde l'énergie, de la chaleur de l'après-midi aux dernières lumières de la nuit.",

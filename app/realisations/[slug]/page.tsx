@@ -6,6 +6,7 @@ import { DevisModal } from "@/components/DevisModal";
 import { OtherWorks } from "@/components/OtherWorks";
 import { ProjectStory } from "@/components/ProjectStory";
 import { ProjectVideo } from "@/components/ProjectVideo";
+import { VideoTabs } from "@/components/VideoTabs";
 import { Reveal } from "@/components/Reveal";
 import { MaskTitle } from "@/components/MaskTitle";
 import { HeroZoom } from "@/components/HeroZoom";
@@ -72,6 +73,11 @@ export default async function ProjectPage({
   const next = projects[(index + 1) % n];
 
   const videoId = youtubeId(project.video);
+  // Projet à plusieurs films (aftermovie + teaser…) : onglets au-dessus du lecteur.
+  const tabVideos = (project.videos ?? []).flatMap((v) => {
+    const id = youtubeId(v.url);
+    return id ? [{ label: v.label, videoId: id, posterSrc: v.poster, text: v.text }] : [];
+  });
   const sections = [
     { label: "Le projet", body: project.summary },
     { label: "Notre approche", body: project.approach },
@@ -160,7 +166,9 @@ export default async function ProjectPage({
 
       {/* Lecteur vidéo — d'abord la vidéo, point d'entrée du récit.
           Façade premium, charge l'iframe au clic. */}
-      {videoId ? (
+      {tabVideos.length > 1 ? (
+        <VideoTabs videos={tabVideos} title={project.title} />
+      ) : videoId ? (
         <ProjectVideo
           videoId={videoId}
           posterSrc={projectThumb(project)}
