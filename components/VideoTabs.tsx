@@ -1,15 +1,33 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { ProjectVideo } from "@/components/ProjectVideo";
+import { ProjectStory, type StorySection } from "@/components/ProjectStory";
 
-export type TabVideo = { label: string; videoId: string; posterSrc: string; text?: string };
+export type TabVideo = {
+  label: string;
+  videoId: string;
+  posterSrc: string;
+  text?: string;
+  sections: StorySection[];
+};
 
 // Un lecteur, plusieurs films du même projet (teaser, aftermovie…). Les
 // onglets reprennent le style des filtres de la page Réalisations : mot en
 // mono, soulignement terracotta qui se trace sous l'onglet actif. Changer
-// d'onglet remonte le lecteur sur l'affiche du film choisi.
-export function VideoTabs({ videos, title }: { videos: TabVideo[]; title: string }) {
+// d'onglet remonte le lecteur sur l'affiche du film choisi, et remplace le
+// récit (Le projet / L'approche / Le résultat) par celui de ce film.
+// `between` : ce qui s'intercale entre le lecteur et le récit (le générique).
+export function VideoTabs({
+  videos,
+  title,
+  between,
+}: {
+  videos: TabVideo[];
+  title: string;
+  between?: ReactNode;
+}) {
   const [active, setActive] = useState(0);
   const current = videos[active];
 
@@ -55,6 +73,10 @@ export function VideoTabs({ videos, title }: { videos: TabVideo[]; title: string
           title={`${title} — ${current.label}`}
         />
       </div>
+      {between}
+      <section className="px-5 pt-12 sm:px-8 sm:pt-28 lg:pt-36">
+        <ProjectStory key={current.videoId} sections={current.sections} />
+      </section>
     </div>
   );
 }

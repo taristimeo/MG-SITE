@@ -76,7 +76,21 @@ export default async function ProjectPage({
   // Projet à plusieurs films (aftermovie + teaser…) : onglets au-dessus du lecteur.
   const tabVideos = (project.videos ?? []).flatMap((v) => {
     const id = youtubeId(v.url);
-    return id ? [{ label: v.label, videoId: id, posterSrc: v.poster, text: v.text }] : [];
+    if (!id) return [];
+    const st = v.story ?? project;
+    return [
+      {
+        label: v.label,
+        videoId: id,
+        posterSrc: v.poster,
+        text: v.text,
+        sections: [
+          { label: "Le projet", body: st.summary },
+          { label: "L'approche", body: st.approach },
+          { label: "Le résultat", body: st.result },
+        ],
+      },
+    ];
   });
   const sections = [
     { label: "Le projet", body: project.summary },
@@ -119,6 +133,24 @@ export default async function ProjectPage({
       { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
     ],
   };
+
+  // Générique — centré, révélé ligne à ligne en cascade
+  const creditsBlock = (
+      <section className="px-5 py-10 sm:px-8 sm:py-20 lg:py-24">
+        <dl className="mx-auto flex max-w-[420px] flex-col items-center gap-5 text-center sm:gap-6">
+          {credits.map((c, i) => (
+            <Reveal key={c.role} delay={i * 90}>
+              <dt className="font-cond text-xs tracking-[0.2em] text-[var(--color-terra)]">
+                {c.role}
+              </dt>
+              <dd className="font-sans mt-1.5 text-[var(--color-bone-dim)]">
+                {c.name}
+              </dd>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+  );
 
   return (
     <article className="pb-16 sm:pb-24">
@@ -167,8 +199,11 @@ export default async function ProjectPage({
       {/* Lecteur vidéo — d'abord la vidéo, point d'entrée du récit.
           Façade premium, charge l'iframe au clic. */}
       {tabVideos.length > 1 ? (
-        <VideoTabs videos={tabVideos} title={project.title} />
-      ) : videoId ? (
+        // Plusieurs films : les onglets pilotent le lecteur ET le récit.
+        <VideoTabs videos={tabVideos} title={project.title} between={creditsBlock} />
+      ) : (
+        <>
+      {videoId ? (
         <ProjectVideo
           videoId={videoId}
           posterSrc={projectThumb(project)}
@@ -185,26 +220,14 @@ export default async function ProjectPage({
         </div>
       )}
 
-      {/* Générique — centré, révélé ligne à ligne en cascade */}
-      <section className="px-5 py-10 sm:px-8 sm:py-20 lg:py-24">
-        <dl className="mx-auto flex max-w-[420px] flex-col items-center gap-5 text-center sm:gap-6">
-          {credits.map((c, i) => (
-            <Reveal key={c.role} delay={i * 90}>
-              <dt className="font-cond text-xs tracking-[0.2em] text-[var(--color-terra)]">
-                {c.role}
-              </dt>
-              <dd className="font-sans mt-1.5 text-[var(--color-bone-dim)]">
-                {c.name}
-              </dd>
-            </Reveal>
-          ))}
-        </dl>
-      </section>
+          {creditsBlock}
 
-      {/* Texte : Le projet / Notre approche / Le résultat */}
-      <section className="px-5 pt-12 sm:px-8 sm:pt-28 lg:pt-36">
-        <ProjectStory sections={sections} />
-      </section>
+          {/* Texte : Le projet / Notre approche / Le résultat */}
+          <section className="px-5 pt-12 sm:px-8 sm:pt-28 lg:pt-36">
+            <ProjectStory sections={sections} />
+          </section>
+        </>
+      )}
 
       {/* Autres réalisations */}
       <section className="px-5 pt-14 sm:px-8 sm:pt-32 lg:px-10">

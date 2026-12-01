@@ -199,7 +199,15 @@ export type Project = {
   // affiche des onglets au-dessus du lecteur, le premier est ouvert par
   // défaut, chacun avec une phrase courte. La carte de la liste n'en montre
   // qu'un.
-  videos?: { label: string; url: string; poster: string; text?: string }[];
+  // `story` remplace Le projet / L'approche / Le résultat quand l'onglet est
+  // actif ; sans `story`, ce sont les textes du projet qui s'affichent.
+  videos?: {
+    label: string;
+    url: string;
+    poster: string;
+    text?: string;
+    story?: { summary: string; approach: string; result: string };
+  }[];
 };
 
 // Réalisations — du plus récent au plus ancien.
@@ -217,6 +225,14 @@ export const projects: Project[] = [
         url: "https://www.youtube.com/watch?v=Co7imw8k6Tk",
         poster: "/projects/deferlantes-2026/teaser.jpg",
         text: "Une vidéo courte et dynamique, pensée pour faire ressentir l'énergie du festival en quelques secondes.",
+        story: {
+          summary:
+            "Annoncer les Déferlantes et donner envie d'y être. Un format court, pensé pour les réseaux, qui devait transmettre toute l'énergie du festival en quelques secondes.",
+          approach:
+            "Un montage serré, calé sur la musique, qui mêle couleur et noir et blanc, textes à l'image et effets de pellicule. Chaque plan est choisi pour son intensité : les bras levés, les regards face caméra, la foule devant la scène.",
+          result:
+            "Un teaser percutant, qui fait monter l'attente et donne envie de vivre le festival.",
+        },
       },
       {
         label: "Aftermovie",
