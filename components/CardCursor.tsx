@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Curseur « VOIR » réutilisable : enveloppe une grille de cards de réalisation
 // et affiche un petit disque qui suit le pointeur. Le disque se teinte
@@ -133,11 +134,16 @@ export function CardCursor({
   return (
     <div className={className}>
       {children}
-      {enabled && (
-        <div ref={discRef} aria-hidden className="card-cursor">
-          <span className="font-cond text-[10px] tracking-[0.22em]">Voir</span>
-        </div>
-      )}
+      {/* Rendu directement dans <body> : un ancêtre animé (transform) ferait
+          de lui le repère du position:fixed, et le disque se décalerait du
+          pointeur. Hors de l'arbre de la page, il suit toujours la fenêtre. */}
+      {enabled &&
+        createPortal(
+          <div ref={discRef} aria-hidden className="card-cursor">
+            <span className="font-cond text-[10px] tracking-[0.22em]">Voir</span>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

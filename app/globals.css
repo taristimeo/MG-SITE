@@ -592,7 +592,7 @@ html {
   }
 }
 .page-enter {
-  animation: page-enter 0.4s var(--ease-out-expo) both;
+  animation: page-enter 0.4s var(--ease-out-expo) backwards;
 }
 
 /* ---- Curseur « VOIR » qui suit le pointeur au survol des cards ---- */
