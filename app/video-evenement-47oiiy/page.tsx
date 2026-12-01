@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   title: "Une vidéo de votre événement, deux façons de la filmer",
   description: `${site.name}, studio de production vidéo à ${site.city} : un teaser percutant ou un aftermovie qui raconte, le film qui ressemble à votre événement.`,
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
-  alternates: { canonical: "/evenementiel" },
+  alternates: { canonical: "/video-evenement-47oiiy" },
   openGraph: {
     title: "Une vidéo de votre événement, deux façons de la filmer — Mauvais Grain",
     description:
       "Deux façons de filmer votre événement : un teaser court et percutant, ou un aftermovie qui raconte l'édition et monte en puissance jusqu'au final.",
-    url: `${site.url}/evenementiel`,
+    url: `${site.url}/video-evenement-47oiiy`,
     images: [{ url: "/evenementiel/teaser.jpg", alt: "Les Déferlantes — teaser réalisé par Mauvais Grain" }],
     type: "website",
   },
