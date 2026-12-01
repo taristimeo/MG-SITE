@@ -56,7 +56,7 @@ const films = [
     videoId: AFTERMOVIE_ID,
     poster: "/projects/deferlantes-2026/1.jpg",
     videoTitle: "Les Déferlantes 2026 — Aftermovie",
-    legend: "Les Déferlantes 2026 · Aftermovie · Production IMPCT",
+    legend: "Les Déferlantes 2026 · Aftermovie",
     role: "Plus long, construit comme une histoire. L'aftermovie pose l'ambiance, s'attarde sur les visages et la lumière, puis monte en puissance jusqu'au final, comme l'événement lui-même.",
     gains: [
       "Fait revivre l'ambiance à ceux qui y étaient, et la fait sentir à ceux qui l'ont manquée.",
