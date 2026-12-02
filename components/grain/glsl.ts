@@ -217,3 +217,132 @@ void main() {
   vec3 col = mix(uPaper, uInk, a);
   fragColor = vec4(col, 1.0);
 }`;
+
+/**
+ * LA SCÈNE EN GRAIN — tout le site est fait de la même matière.
+ *
+ * Deux sources (A sortante, B entrante), chacune soit un masque de texte
+ * (le nom, à l'encre sur papier), soit une image plein écran. On ne passe
+ * pas de l'une à l'autre par fondu : A se défait en grains qui dérivent, puis
+ * les grains se rassemblent pour former B (uProg 0 → 1, piloté par le
+ * défilement). Sous la main (uPts), la matière se disperse, texte ou image.
+ */
+export const STAGE_FRAG = /* glsl */ `#version 300 es
+precision highp float;
+
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform sampler2D uTexA;
+uniform sampler2D uTexB;
+uniform vec2  uSizeA;
+uniform vec2  uSizeB;
+uniform float uKindA;    // 0 = masque de texte, 1 = image
+uniform float uKindB;
+uniform vec2  uRes;
+uniform float uTime;
+uniform float uProg;     // 0 = A posée, 1 = B posée
+uniform float uReduced;
+uniform vec3  uPts[8];   // x, y (uv), force
+uniform vec3  uInk;
+uniform vec3  uPaper;
+
+${COMMON}
+
+vec2 coverUv(vec2 uv, vec2 texSize) {
+  float rTex = texSize.x / max(texSize.y, 1.0);
+  float rRes = uRes.x / max(uRes.y, 1.0);
+  vec2 s = rTex > rRes ? vec2(rRes / rTex, 1.0) : vec2(1.0, rTex / rRes);
+  return (uv - 0.5) * s + 0.5;
+}
+
+// Couleur et présence d'une source à un endroit de la feuille.
+vec4 source(sampler2D tex, vec2 size, float kind, vec2 uv) {
+  if (kind < 0.5) {
+    float a = texture(tex, clamp(uv, 0.0, 1.0)).a;
+    return vec4(uInk, a);
+  }
+  vec2 c = coverUv(uv, size);
+  vec3 col = texture(tex, clamp(c, 0.0, 1.0)).rgb;
+  // Bas de l'image assombri : le titre du film s'y pose en clair.
+  col *= mix(0.5, 1.0, smoothstep(0.0, 0.5, uv.y));
+  // Hors du cadre de l'image : rien.
+  float inside = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
+  return vec4(col, inside);
+}
+
+void main() {
+  vec2 uv = vUv;
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  float p = clamp(uProg, 0.0, 1.0);
+  float calm = 1.0 - uReduced;
+
+  // La cellule-grain et ses hasards.
+  vec2 cell = floor(gl_FragCoord.xy / 1.5);
+  vec2 rnd = hash2(cell);
+  float jitter = hash(cell + floor(uTime * 16.0) * 0.618);
+
+  // Dispersion sous la main.
+  vec2 off = vec2(0.0);
+  float scatter = 0.0;
+  for (int i = 0; i < 8; i++) {
+    vec3 pt = uPts[i];
+    if (pt.z <= 0.001) continue;
+    vec2 d = (uv - pt.xy) * vec2(aspect, 1.0);
+    float r = length(d);
+    float f = pt.z * smoothstep(0.17, 0.0, r);
+    if (f <= 0.0) continue;
+    vec2 dir = r > 0.0001 ? d / r : vec2(0.0, 1.0);
+    float turb = fbm(uv * 14.0 + uTime * 0.6 + float(i)) - 0.5;
+    dir = normalize(dir + turb * 1.2 + (rnd - 0.5) * 0.9);
+    off += dir * f * (0.03 + 0.11 * rnd.x) / vec2(aspect, 1.0);
+    scatter = max(scatter, f);
+  }
+  off *= calm;
+
+  // A se défait pendant la première moitié, B se forme pendant la seconde.
+  float outA = smoothstep(0.0, 0.72, p);
+  float inB = smoothstep(0.28, 1.0, p);
+
+  // Le courant qui emporte les grains : large, lent, plus un hasard par grain.
+  vec2 flow = vec2(fbm(uv * 4.0 + uTime * 0.18), fbm(uv * 4.0 - uTime * 0.15 + 3.1)) - 0.5;
+  vec2 own = rnd - 0.5;
+  vec2 driftA = (flow * 0.26 + own * 0.12 + vec2(0.0, 0.07) * rnd.x) * outA * calm;
+  vec2 driftB = (flow * 0.26 + own * 0.12 - vec2(0.0, 0.07) * rnd.y) * (1.0 - inB) * calm;
+
+  vec4 a = source(uTexA, uSizeA, uKindA, uv - off - driftA);
+  vec4 b = source(uTexB, uSizeB, uKindB, uv - off - driftB);
+
+  // Chaque grain a son seuil : la matière part et arrive par plaques inégales.
+  float region = fbm(uv * vec2(2.6 * aspect, 2.6) + 11.0);
+  float thrA = clamp(rnd.x * 0.62 + region * 0.48, 0.0, 1.0);
+  float thrB = clamp(rnd.y * 0.62 + (1.0 - region) * 0.48, 0.0, 1.0);
+  float probA = a.a * (1.0 - smoothstep(thrA - 0.14, thrA + 0.14, outA * 1.16));
+  float probB = b.a * smoothstep(thrB - 0.14, thrB + 0.14, inB * 1.16);
+
+  // Sous la main, la matière s'efface et quelques grains s'envolent.
+  float keep = 1.0 - scatter * 0.85;
+  probA *= keep;
+  probB *= keep;
+
+  // Grain qui vit dans les aplats d'encre.
+  float flick = 0.04 * step(0.985, jitter) * calm;
+
+  vec3 col = uPaper;
+  float showA = step(jitter, probA - flick * (1.0 - uKindA));
+  float showB = step(jitter, probB - flick * (1.0 - uKindB));
+  col = mix(col, a.rgb, showA);
+  col = mix(col, b.rgb, showB);
+
+  // Poussière en suspension pendant le passage.
+  float mid = outA * (1.0 - inB);
+  float dust = (0.045 * mid + 0.0015) * calm;
+  col = mix(col, uInk, step(1.0 - dust, hash(cell + floor(uTime * 16.0) * 1.37)) * (1.0 - max(showA, showB)));
+
+  // Grain argentique léger sur les images posées.
+  float g = hash(uv * uRes + fract(uTime) * 137.0) - 0.5;
+  float onImage = max(showA * uKindA, showB * uKindB);
+  col += g * 0.05 * onImage;
+
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;

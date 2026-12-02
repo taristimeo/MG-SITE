@@ -1,27 +1,13 @@
 import Link from "next/link";
-import { NameGrain } from "@/components/grain/NameGrain";
-import { Stage } from "@/components/grain/Stage";
+import { GrainStage } from "@/components/grain/GrainStage";
 import { Rise } from "@/components/Rise";
-import { projects, services, site } from "@/lib/site";
+import { projects, services } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
-      {/* I. Le nom, en grain. */}
-      <section className="relative h-[100dvh] w-full" aria-label="Mauvais Grain">
-        <NameGrain />
-        <div className="t-legend pointer-events-none absolute right-[var(--gutter)] top-[calc(var(--nav-h)+8px)] text-right">
-          <p>Studio de production vidéo</p>
-          <p>{site.city} — depuis {site.founded}</p>
-        </div>
-        <div className="t-legend pointer-events-none absolute bottom-[calc(var(--gutter)*1.15)] right-[var(--gutter)] hidden text-right md:block">
-          <p>Films corporate, événementiels,</p>
-          <p>immobiliers, tourisme, clips.</p>
-        </div>
-      </section>
-
-      {/* II. Six films, un cadre. */}
-      <Stage projects={projects} />
+      {/* I. La scène en grain : le nom, puis chaque film, de la même matière. */}
+      <GrainStage projects={projects} />
 
       {/* III. Une phrase. */}
       <section className="gutter pt-28 md:pt-44">

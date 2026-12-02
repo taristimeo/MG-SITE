@@ -212,6 +212,14 @@ html[data-hero="1"] .nav-logo {
 .nav a[aria-current="page"] {
   opacity: 0.55;
 }
+/* Sur un film plein cadre : la nav passe en clair, sans voile de papier. */
+.nav {
+  transition: color 0.5s var(--ease-out-expo);
+}
+html[data-on-image="1"] .nav {
+  color: var(--color-paper);
+  background: none;
+}
 
 /* ---- Entrée de page : la feuille « monte en révélateur ». ----------------- */
 .page-enter {
