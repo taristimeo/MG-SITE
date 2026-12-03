@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, JetBrains_Mono, Saira } from "next/font/google";
 import "./globals.css";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
 import { services, site } from "@/lib/site";
 
 // Logotype & titres — Gloock (serif display fort contraste, cf. la charte).
@@ -134,11 +132,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
         />
-        <Nav />
-        <main>{children}</main>
-        {/* L'année est calculée ici (composant serveur) et passée au pied de
-            page : le HTML rendu et la première passe client concordent. */}
-        <Footer year={new Date().getFullYear()} />
+        {children}
       </body>
     </html>
   );
