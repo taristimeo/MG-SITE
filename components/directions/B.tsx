@@ -1,27 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Cross, HoverLoop, useCycle, useLightbox, type Film } from "./shared";
 
 /* 6 — LISTE : crème, la liste des films à gauche, l'image qui répond à droite. */
 export function D6({ films }: { films: Film[] }) {
   const [cur, setCur] = useState(0);
   const [open, lb] = useLightbox();
-  const f = films[cur];
+  const f = films[Math.min(cur, films.length - 1)];
+  if (!f) return null;
   return (
-    <div className="dx d6">
-      <span className="d6-lg">
-        MAUVAIS
-        <br />
-        GRAIN
-      </span>
-      <nav className="d6-nav">
-        <span>Films</span>
-        <span>Studio</span>
-        <span>Événementiel</span>
-        <span>Contact</span>
-        <span>Instagram</span>
-      </nav>
+    <div className="d6">
       <div className="d6-body">
         <div className="d6-left">
           <p className="d6-k">
@@ -32,7 +21,13 @@ export function D6({ films }: { films: Film[] }) {
               const [a, ...b] = x.title.split(" ");
               return (
                 <li key={x.slug} className={k === cur ? "on" : ""}>
-                  <button type="button" onPointerEnter={() => setCur(k)} onFocus={() => setCur(k)} onClick={() => open(x)}>
+                  <button
+                    type="button"
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setCur(k)}
+                    onFocus={() => setCur(k)}
+                    // Au doigt : un premier appui choisit le film, le second le lance.
+                    onClick={() => (k === cur ? open(x) : setCur(k))}
+                  >
                     <b>{a}</b> {b.join(" ") || x.category}
                   </button>
                 </li>
@@ -43,7 +38,8 @@ export function D6({ films }: { films: Film[] }) {
         <button type="button" className="d6-im" onClick={() => open(f)} aria-label={`Voir ${f.title}`}>
           <Cross film={f} />
           <span className="d6-cap">
-            {f.client} · {f.category} · {f.year} — Voir le film →
+            <i>{f.client} · </i>
+            {f.category} · {f.year} — Voir le film →
           </span>
         </button>
       </div>
@@ -65,11 +61,7 @@ const HEADLINES: Record<string, string> = {
 export function D7({ films }: { films: Film[] }) {
   const [open, lb] = useLightbox();
   return (
-    <div className="dx d7">
-      <header className="d7-top">
-        <span>mauvais grain</span>
-        <i />
-      </header>
+    <div className="d7">
       {films.map((f) => (
         <article key={f.slug} className="d7-a">
           <button type="button" onClick={() => open(f)}>
@@ -91,16 +83,7 @@ const POP = ["#f4e409", "#ff4d1c", "#b6ff3c", "#39e6ff", "#ff5fd2", "#f4e409", "
 export function D8({ films }: { films: Film[] }) {
   const [open, lb] = useLightbox();
   return (
-    <div className="dx d8">
-      <header className="d8-bar">
-        <span>mauvais grain ⦿ réalisateur ⦾ studio</span>
-        <nav>
-          <span>films</span>
-          <span>images</span>
-          <span>studio</span>
-          <span>contact</span>
-        </nav>
-      </header>
+    <div className="d8">
       <div className="d8-w">
         {films.map((f, k) => (
           <button key={f.slug} type="button" className="d8-t" onClick={() => open(f)}>
@@ -127,8 +110,21 @@ export function D9({ films }: { films: Film[] }) {
   const [i, go] = useCycle(films.length, MS);
   const [open, lb] = useLightbox();
   const f = films[i];
+  const x = useRef<number | null>(null);
   return (
-    <div className="dx d9">
+    <div
+      className="d9"
+      onTouchStart={(e) => {
+        x.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (x.current === null) return;
+        const dx = e.changedTouches[0].clientX - x.current;
+        x.current = null;
+        if (dx > 48) go(i - 1);
+        else if (dx < -48) go(i + 1);
+      }}
+    >
       <button type="button" className="d9-stage" onClick={() => open(f)} aria-label={`Voir ${f.title}`}>
         <Cross film={f} className="d9-bg" />
         <span className="d9-sh" />
@@ -139,29 +135,13 @@ export function D9({ films }: { films: Film[] }) {
           </span>
         </span>
       </button>
-      <span className="d9-lg">MAUVAIS GRAIN</span>
-      <nav className="d9-nav">
-        <span>Films</span>
-        <span>Clips</span>
-        <span>Événementiel</span>
-        <span>Tourisme</span>
-        <span>Studio</span>
-      </nav>
-      <nav className="d9-nr">
-        <span>FR</span>
-        <span>Contact</span>
-      </nav>
       <div className="d9-n">
-        {films.map((x, k) => (
-          <button key={x.slug} type="button" className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={x.title}>
+        {films.map((y, k) => (
+          <button key={y.slug} type="button" className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={y.title}>
             {k + 1}
           </button>
         ))}
-        <span
-          key={i}
-          className="d9-pr"
-          style={{ left: `calc(28px + ${i} * var(--step))`, animationDuration: `${MS}ms` }}
-        />
+        <span key={i} className="d9-pr" style={{ left: `calc(var(--gx) + ${i} * var(--step))`, animationDuration: `${MS}ms` }} />
       </div>
       {lb}
     </div>
